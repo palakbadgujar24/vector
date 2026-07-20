@@ -569,3 +569,14 @@ fmt:
 .PHONY: build-licenses
 build-licenses:
 	$(VDEV) build licenses
+
+UBI9_IMAGE_NAME ?= palakbadgujar24/vector
+UBI9_IMAGE_TAG ?= $(shell git describe --tags --abbrev=0)_ubi9
+
+.PHONY: build-ubi9
+build-ubi9:
+	@echo "Building Vector UBI9 Container Image..."
+	docker build \
+		-f Dockerfile.ubi9 \
+		-t $(UBI9_IMAGE_NAME):$(UBI9_IMAGE_TAG) \
+		-t $(UBI9_IMAGE_NAME):latest-ubi9 .
