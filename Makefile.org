@@ -571,7 +571,7 @@ build-licenses:
 	$(VDEV) build licenses
 
 UBI9_IMAGE_NAME ?= palakbadgujar24/vector
-UBI9_IMAGE_TAG ?= $(shell git describe --tags --abbrev=0)_ubi9
+UBI9_IMAGE_TAG ?= vdev-v0.47.0_ubi9
 
 .PHONY: build-ubi9
 build-ubi9:
