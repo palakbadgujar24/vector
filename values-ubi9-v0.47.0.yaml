@@ -1,0 +1,31 @@
+cat << 'EOF' > values-ubi9-v0.47.0.yaml
+image:
+  repository: "palakbadgujar24/vector"
+  tag: "v0.47.0-ubi9"
+  pullPolicy: "IfNotPresent"
+
+role: "Stateless-Aggregator"
+
+service:
+  enabled: false
+
+# Override container arguments to load ONLY vector.yaml (prevents double loading)
+args:
+  - "--config"
+  - "/etc/vector/vector.yaml"
+
+customConfig:
+  data_dir: "/tmp/vector-data"
+  sources:
+    app_demo_logs:
+      type: "demo_logs"
+      format: "json"
+      interval: 2.0
+  sinks:
+    app_console_out:
+      type: "console"
+      inputs:
+        - "app_demo_logs"
+      encoding:
+        codec: "json"
+EOF
